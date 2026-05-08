@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>TODO</h1>
+      <button class="btn-primary" id="btn-add">+ 새 할일</button>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+      <span class="progress-text" id="progress-text">0%</span>
+    </div>
+
+    <div class="controls">
+      <input type="search" id="search" placeholder="검색...">
+      <select id="filter-category">
+        <option value="">전체 카테고리</option>
+      </select>
+      <select id="filter-priority">
+        <option value="">전체 우선순위</option>
+        <option value="high">높음</option>
+        <option value="medium">중간</option>
+        <option value="low">낮음</option>
+      </select>
+      <select id="sort-by">
+        <option value="createdAt">최신순</option>
+        <option value="dueDate">마감일순</option>
+        <option value="priority">우선순위순</option>
+      </select>
+    </div>
+
+    <div class="tabs" id="filter-tabs">
+      <button class="tab active" data-filter="all">전체 <span class="count" id="count-all">0</span></button>
+      <button class="tab" data-filter="active">진행중 <span class="count" id="count-active">0</span></button>
+      <button class="tab" data-filter="completed">완료 <span class="count" id="count-completed">0</span></button>
+    </div>
+
+    <main class="todo-list" id="todo-list"></main>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <div class="empty-state-icon">📋</div>
+      <p>할일이 없습니다</p>
+      <p class="hint">+ 새 할일 버튼을 눌러 추가하세요</p>
+    </div>
+
+    <div class="bottom-bar" id="bottom-bar" hidden>
+      <button class="btn-danger" id="btn-clear">완료 항목 삭제</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">새 할일</h2>
+        <button class="btn-close" id="modal-close">✕</button>
+      </div>
+      <form id="todo-form">
+        <div class="form-group">
+          <label for="input-title">할일 <span class="required">*</span></label>
+          <input type="text" id="input-title" placeholder="무엇을 해야 하나요?" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="input-priority">우선순위</label>
+            <select id="input-priority">
+              <option value="high">🔴 높음</option>
+              <option value="medium" selected>🟡 중간</option>
+              <option value="low">🟢 낮음</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="input-due-date">마감일</label>
+            <input type="date" id="input-due-date">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="input-category">카테고리</label>
+            <input type="text" id="input-category" list="category-list" placeholder="예: 업무, 개인">
+            <datalist id="category-list"></datalist>
+          </div>
+          <div class="form-group">
+            <label for="input-tags">태그</label>
+            <input type="text" id="input-tags" placeholder="쉼표로 구분: react, js">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="modal-cancel">취소</button>
+          <button type="submit" class="btn-primary" id="modal-submit">추가</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
